@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fair Play — Plan po szkole</title>
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+<script src="family-test.js" defer></script>
+</head>
+<body>
+<div id="fair-play">
+<header class="header v3-header">
+  <button type="button" id="screen-back" data-action="screen-back" aria-label="Wstecz" hidden>←</button>
+  <div class="brand"><b class="logo">FP</b><span id="screen-title" tabindex="-1">Fair Play</span></div>
+  <div class="header-tools">
+    <button type="button" id="open-family-note" hidden aria-label="Uwaga">
+      <svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5H5l1.5-3A8.5 8.5 0 1 1 21 11.5Z"/><path d="M9 10h7M9 14h5"/></svg>
+    </button>
+    <details class="screen-menu">
+      <summary aria-label="Menu">⋯</summary>
+      <div class="screen-menu-panel">
+        <button id="reset" type="button">Zacznij od nowa<small>Wróć do pierwszego kroku</small></button>
+        <div id="view-settings"></div>
+      </div>
+    </details>
+  </div>
+</header>
+<div class="phone-strip"><strong id="phone-role">Telefon: Dziecko</strong><span>AKTYWNY</span></div>
+<div class="role-dock"><span>Zmień widok</span><div class="roles" aria-label="Zmień widok"></div></div>
+<aside id="family-help" class="family-help" hidden aria-label="Pomoc w teście">
+  <div><strong>Co teraz?</strong><p id="family-next-step" aria-live="polite"></p></div>
+  <details id="family-step-note">
+    <summary>Krótka uwaga do tego kroku</summary>
+    <label>Co było niejasne? <textarea rows="2" maxlength="160" placeholder="Jedno zdanie, bez danych osobowych"></textarea></label>
+    <p role="status"></p>
+  </details>
+</aside>
+<dialog id="family-note" aria-labelledby="family-note-title">
+  <form id="family-note-form">
+    <h2 id="family-note-title">Uwaga</h2>
+    <p id="family-note-step"></p>
+    <label for="family-note-text">Co było niejasne? Jedno zdanie wystarczy.</label>
+    <textarea id="family-note-text" rows="3" maxlength="160" placeholder="Bez imion i danych dziecka"></textarea>
+    <p id="family-note-status" role="status"></p>
+    <div class="actions">
+      <button type="submit">Zapisz uwagę</button>
+      <a id="send-family-note" class="mail-button" aria-disabled="true">Wyślij uwagi teraz</a>
+      <button type="button" id="close-family-note">Zamknij</button>
+    </div>
+    <p class="muted">Wysyłkę potwierdzisz w swojej poczcie.</p>
+  </form>
+</dialog>
+<section id="family-test" aria-label="Test rodzinny"></section>
+<div id="status" role="status" tabindex="-1"></div>
+<main id="app"></main>
+<p id="return-to-test" hidden><a href="#family-test">Wróć do pytań testu</a></p>
+<footer><a id="open-family-test" href="?test=1">Samodzielny test rodzinny</a><span>Prototyp · dane zapisują się w tej przeglądarce</span></footer>
+</div>
+</body>
+</html>
